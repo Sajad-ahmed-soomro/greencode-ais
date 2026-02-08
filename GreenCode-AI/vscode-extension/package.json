@@ -6,6 +6,11 @@
   "engines": {
     "vscode": "^1.60.0"
   },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p .",
+    "watch": "tsc -watch -p ."
+  },
   "categories": [
     "Linters",
     "Code Review",
@@ -17,6 +22,11 @@
     "onLanguage:python"
   ],
   "main": "./out/extension.js",
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.60.0",
+    "typescript": "^5.0.0"
+  },
   "contributes": {
     "commands": [
       {
@@ -35,6 +45,16 @@
           "type": "boolean",
           "default": true,
           "description": "Enable GreenCode AI analysis"
+        },
+        "greencode.gatewayUrl": {
+          "type": "string",
+          "default": "http://localhost:5400",
+          "description": "GreenCode Gateway URL"
+        },
+        "greencode.analyzeOnSave": {
+          "type": "boolean",
+          "default": true,
+          "description": "Analyze Java files on save"
         },
         "greencode.autoApply": {
           "type": "boolean",

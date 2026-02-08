@@ -1,11 +1,10 @@
 import { spawn } from "child_process";
 import path from "path";
 import fs from "fs";
-// modules/gateway/analyzer-runner.js
-import { runDataStructureAgent } from "../Multi_Agent/data_structure/data_structure_runner.js";
-import { runOptimizationAgent } from "../Multi_Agent/optimization/run_optimization_agent.js";
-import { runMaintainabilityAgent } from "../Multi_Agent/maintainability_agent/dist/maintainabilityAgent.js";
-import { runComplianceAgent } from "../Multi_Agent/compliance/dist/run_compliance.js";
+import { runAgentsParallel } from "../../orchestrator/run-agents-parallel.js";
+import { normalizeFromScanOutput } from "../../orchestrator/index.js";
+import { createContextMemory } from "../../integrations/context-memory/index.js";
+import { runRefactoringAdapter } from "../../integrations/refactoring-adapter/index.js";
 
 
 
@@ -496,7 +495,7 @@ export default function runAnalysisPipeline(projectPath, scanOutputDir, res) {
       details: error.code 
     }));
 
-    analyzer.on("close", (code) => {
+    analyzer.on("close", async (code) => {
       if (code !== 0) {
         return sendErrorResponse(500, { 
           status: "error", 
@@ -504,10 +503,10 @@ export default function runAnalysisPipeline(projectPath, scanOutputDir, res) {
           code 
         });
       }
-      validateStaticAnalyzer();
+      await validateStaticAnalyzer();
     });
 
-    const validateStaticAnalyzer = () => {
+    const validateStaticAnalyzer = async () => {
       const reportDir = path.join(scanOutputDir, "report");
       const astDir = path.join(scanOutputDir, "ast");
       const cfgDir = path.join(scanOutputDir, "cfg");
@@ -521,84 +520,15 @@ export default function runAnalysisPipeline(projectPath, scanOutputDir, res) {
             .map(f => JSON.parse(fs.readFileSync(path.join(reportDir, f), "utf8")))
         : [];
 
-      // ---- Data‑structure agent paths ----
-      const projectRoot = projectPath;                       // uploads/<scanId>_extracted
-      const samplesDir = path.join(projectRoot, "samples");  // Java files here
-      const dsResultsDir = path.join(scanOutputDir, "data-structure-results");
-
-      console.log("📂 projectRoot:", projectRoot);
-      console.log("📂 samplesDir (Java):", samplesDir);
-      console.log("📂 dsResultsDir:", dsResultsDir);
-
-      if (fs.existsSync(samplesDir)) {
-        const allSampleFiles = fs.readdirSync(samplesDir);
-        console.log("📄 files in samplesDir:", allSampleFiles);
-        console.log("📄 .java files:", allSampleFiles.filter(f => f.endsWith(".java")));
-      } else {
-        console.log("❌ samplesDir does NOT exist");
+      // ---- Run all 4 agents in parallel (orchestrator) ----
+      let agentCounts = { dataStructure: 0, optimization: 0, maintainability: 0, compliance: 0 };
+      try {
+        agentCounts = await runAgentsParallel(projectPath, scanOutputDir);
+        console.log("📊 Orchestrator: dataStructure=%d optimization=%d maintainability=%d compliance=%d",
+          agentCounts.dataStructure, agentCounts.optimization, agentCounts.maintainability, agentCounts.compliance);
+      } catch (err) {
+        console.error("❌ Orchestrator error:", err);
       }
-
-      if (fs.existsSync(astDir)) {
-        const allAstFiles = fs.readdirSync(astDir);
-        console.log("📄 files in astDir:", allAstFiles);
-      } else {
-        console.log("❌ astDir does NOT exist");
-      }
-
-      const dsResult = runDataStructureAgent(samplesDir, astDir, dsResultsDir);
-      console.log("📊 Data-structure agent analyzed %d files", dsResult.totalAnalyzed);
-
-      // ---- Optimization agent paths & run ----
-      const optModelDir = samplesDir;               // use samples/ where .java live
-      const optAstDir   = astDir;                   // output/<scanId>_extracted/ast
-      const optReportDir = path.join(scanOutputDir, "optimization-report");
-
-      console.log("🔎 [OPT] modelDir:", optModelDir);
-      console.log("🔎 [OPT] astDir:", optAstDir);
-      console.log("🔎 [OPT] reportDir:", optReportDir);
-
-      if (fs.existsSync(optModelDir)) {
-        const modelFiles = fs.readdirSync(optModelDir);
-        console.log("📄 [OPT] files in modelDir:", modelFiles);
-        console.log("📄 [OPT] .java files in modelDir:", modelFiles.filter(f => f.endsWith(".java")));
-      } else {
-        console.log("❌ [OPT] modelDir does NOT exist");
-      }
-
-      if (fs.existsSync(optAstDir)) {
-        const optAstFiles = fs.readdirSync(optAstDir);
-        console.log("📄 [OPT] files in astDir:", optAstFiles);
-        console.log("📄 [OPT] .json files in astDir:", optAstFiles.filter(f => f.endsWith(".json")));
-      } else {
-        console.log("❌ [OPT] astDir does NOT exist");
-      }
-
-      const optAnalyzed = runOptimizationAgent(optModelDir, optAstDir, optReportDir);
-      console.log("📊 Optimization agent analyzed %d files", optAnalyzed);
-
-      // ---- Maintainability agent run ----
-      console.log("🚀 Running maintainability agent...");
-      const maintAstDir = astDir;       // same AST dir as other agents
-      const maintJavaDir = samplesDir;  // same Java dir as other agents
-      const maintOutDir  = path.join(scanOutputDir, "maintainability");
-      const maintFiles = runMaintainabilityAgent(maintAstDir, maintJavaDir, maintOutDir);
-      console.log("📊 Maintainability agent analyzed %d files", maintFiles);
-
-       // ---- Compliance agent paths & run ----
-      const complianceSamplesDir = samplesDir;                       // uploads/<scanId>_extracted/samples
-      const complianceAstDir     = astDir;                           // output/<scanId>_extracted/ast
-      const complianceOutDir     = path.join(scanOutputDir, "compliance");
-
-      console.log("🔎 [COMP] samplesDir:", complianceSamplesDir);
-      console.log("🔎 [COMP] astDir:", complianceAstDir);
-      console.log("🔎 [COMP] outDir:", complianceOutDir);
-
-      const complianceAnalyzed = runComplianceAgent(
-        complianceSamplesDir,
-        complianceAstDir,
-        complianceOutDir
-      );
-      console.log("📊 Compliance agent analyzed %d files", complianceAnalyzed);
 
       // ---- Energy analyzer (existing logic) ----
       // 1. Check if AST/CFG files exist (from static analyzer)
@@ -619,20 +549,37 @@ if (fs.existsSync(javaSourceDir)) {
   javaFilesCount = javaFiles.length;
 }
 
-// 4. Call runEnergyAnalyzer with CORRECT paths
-runEnergyAnalyzer(
-  astDir,           // ✅ AST from static analyzer
-  cfgDir,           // ✅ CFG from static analyzer  
-  scanOutputDir,    // Output directory
-  scanId,           // Scan ID
-  reports,          // Static reports
-  sendResponse,     // Callback
-  {
-    runBenchmarks: javaFilesCount > 0,  // Only run real benchmarks if Java exists
-    sourceCodePath: javaFilesCount > 0 ? javaSourceDir : null,
-    mockBenchmarks: javaFilesCount === 0  // Use mock if no Java
-  }
-);
+// 4. Call runEnergyAnalyzer; then augment response with unified issues, context memory, and refactoring patches
+      const contextMemory = createContextMemory();
+      const onEnergyDone = async (data) => {
+        try {
+          const projectId = scanId;
+          const issues = normalizeFromScanOutput(scanOutputDir, projectId);
+          await contextMemory.storeAnalysis(projectId, { issues, scanId, timestamp: new Date().toISOString() });
+          const { patches } = await runRefactoringAdapter(issues, { useGoEngine: false });
+          data.unifiedIssues = issues;
+          data.patches = patches;
+          data.summary = data.summary || {};
+          data.summary.unifiedIssueCount = issues.length;
+          data.summary.patchCount = patches.length;
+        } catch (e) {
+          console.warn("Post-process (unified/context/refactor):", e.message);
+        }
+        sendResponse(data);
+      };
+      runEnergyAnalyzer(
+        astDir,
+        cfgDir,
+        scanOutputDir,
+        scanId,
+        reports,
+        onEnergyDone,
+        {
+          runBenchmarks: javaFilesCount > 0,
+          sourceCodePath: javaFilesCount > 0 ? javaSourceDir : null,
+          mockBenchmarks: javaFilesCount === 0
+        }
+      );
     };
 
 

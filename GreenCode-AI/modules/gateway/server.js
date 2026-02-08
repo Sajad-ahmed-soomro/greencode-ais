@@ -3,8 +3,11 @@ import cors from "cors";
 import multer from "multer";
 import path from "path";
 import fs from "fs";
+import http from "http";
+import { WebSocketServer } from "ws";
 import AdmZip from "adm-zip";
 import { fileURLToPath } from "url";
+import { v4 as uuidv4 } from "uuid";
 import runAnalysisPipeline from "./analyzer-runner.js"; // Main pipeline
 import { runEnergyAnalyzer } from "./analyzer-runner.js"; // Energy analyzer
 import energyRoutes from "./routes/energyRoutes.js"
@@ -232,13 +235,79 @@ function getDirectorySize(dir) {
 // data structures agent
 app.use("/data-structure", dataStructureRoutes);
 
+// ----- Unified analyze: POST /api/analyze (file upload or code snippet) -----
+app.post("/api/analyze", upload.single("project"), async (req, res) => {
+  let projectPath;
+  let scanId;
+  let scanOutputDir;
+  let extractDir = null;
+
+  try {
+    if (req.file) {
+      projectPath = req.file.path;
+      if (req.file.originalname.endsWith(".zip")) {
+        extractDir = path.join(uploadDir, `${req.file.filename}_extracted`);
+        fs.mkdirSync(extractDir, { recursive: true });
+        const zip = new AdmZip(projectPath);
+        zip.extractAllTo(extractDir, true);
+        projectPath = extractDir;
+      }
+    } else if (req.body && req.body.code) {
+      const fileName = req.body.fileName || req.body.filePath || "Code.java";
+      const name = fileName.endsWith(".java") ? fileName : `${fileName}.java`;
+      scanId = `snippet_${uuidv4().slice(0, 8)}`;
+      extractDir = path.join(uploadDir, scanId);
+      const samplesDir = path.join(extractDir, "samples");
+      fs.mkdirSync(samplesDir, { recursive: true });
+      fs.writeFileSync(path.join(samplesDir, name), req.body.code, "utf8");
+      projectPath = extractDir;
+    } else {
+      return res.status(400).json({
+        success: false,
+        error: "Provide either a file upload (multipart 'project') or JSON body: { code: string, fileName?: string }",
+      });
+    }
+
+    scanId = scanId || path.basename(projectPath);
+    scanOutputDir = path.join(outputDir, scanId);
+    fs.mkdirSync(scanOutputDir, { recursive: true });
+
+    await runAnalysisPipeline(projectPath, scanOutputDir, res);
+  } catch (error) {
+    console.error("❌ /api/analyze error:", error);
+    if (!res.headersSent) {
+      res.status(500).json({
+        success: false,
+        error: error.message,
+      });
+    }
+  }
+});
+
+// ----- WebSocket for real-time analysis updates -----
 const PORT = process.env.PORT || 5400;
-app.listen(PORT, () => {
+const server = http.createServer(app);
+const wss = new WebSocketServer({ server, path: "/ws" });
+const wsClients = new Set();
+wss.on("connection", (ws) => {
+  wsClients.add(ws);
+  ws.send(JSON.stringify({ type: "connected", message: "GreenCode AI gateway" }));
+  ws.on("close", () => wsClients.delete(ws));
+});
+export function broadcastAnalysisProgress(data) {
+  const msg = JSON.stringify(data);
+  wsClients.forEach((client) => {
+    if (client.readyState === 1) try { client.send(msg); } catch (_) {}
+  });
+}
+
+server.listen(PORT, () => {
   console.log("\n" + "✨".repeat(60));
   console.log("🚀 GREENCODE-AI GATEWAY STARTED SUCCESSFULLY");
   console.log("✨".repeat(60));
   console.log(`📍 Port: ${PORT}`);
   console.log(`📁 Upload directory: ${uploadDir}`);
   console.log(`📊 Output directory: ${outputDir}`);
+  console.log(`🔌 WebSocket: ws://localhost:${PORT}/ws`);
   console.log("✨".repeat(60) + "\n");
 });
