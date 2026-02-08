@@ -1,0 +1,53 @@
+{
+  "name": "greencode-ai",
+  "displayName": "GreenCode AI",
+  "description": "Real-time code analysis and refactoring suggestions",
+  "version": "1.0.0",
+  "engines": {
+    "vscode": "^1.60.0"
+  },
+  "categories": [
+    "Linters",
+    "Code Review",
+    "Machine Learning"
+  ],
+  "activationEvents": [
+    "onLanguage:java",
+    "onLanguage:javascript",
+    "onLanguage:python"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "greencode.runAnalysis",
+        "title": "GreenCode: Run Code Analysis"
+      },
+      {
+        "command": "greencode.applyFix",
+        "title": "GreenCode: Apply Suggested Fix"
+      }
+    ],
+    "configuration": {
+      "title": "GreenCode AI",
+      "properties": {
+        "greencode.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable GreenCode AI analysis"
+        },
+        "greencode.autoApply": {
+          "type": "boolean",
+          "default": false,
+          "description": "Auto-apply fixes with high confidence"
+        },
+        "greencode.severityThreshold": {
+          "type": "string",
+          "enum": ["low", "medium", "high"],
+          "default": "medium",
+          "description": "Minimum severity to show issues"
+        }
+      }
+    }
+  }
+}
