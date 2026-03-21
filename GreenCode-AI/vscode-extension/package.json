@@ -36,6 +36,10 @@
       {
         "command": "greencode.applyFix",
         "title": "GreenCode: Apply Suggested Fix"
+      },
+      {
+        "command": "greencode.showEnergyBreakdown",
+        "title": "GreenCode: Show Energy Breakdown"
       }
     ],
     "configuration": {

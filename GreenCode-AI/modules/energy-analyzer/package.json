@@ -10,7 +10,6 @@
     "bench": "ts-node src/cli/cli.ts bench",
     "benchmark": "ts-node src/cli/benchmark.ts",
     "benchmark:prod": "node dist/cli/benchmark.js",
-    
     "analyze:static": "npm run build && node dist/cli/cli.js -A ./ast-files -c ./cfg-files -o ./reports",
     "analyze:combined": "npm run build && node dist/cli/cli.js -A ./ast-files -c ./cfg-files -b ./benchmarks.json -o ./reports"
   },

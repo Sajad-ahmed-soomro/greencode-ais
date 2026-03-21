@@ -307,3 +307,110 @@ export function saveEnhancedReport(
     console.log(`   Range: ${stats.timing.minMedian.toFixed(2)}ms - ${stats.timing.maxMedian.toFixed(2)}ms`);
   }
 }
+
+// Add this function before the saveEnhancedReport function in the benchmarkAnalyzer section
+
+/**
+ * Calculate correlation between static energy scores and benchmark times
+ */
+export function calculateCorrelation(
+  staticReports: any[],
+  benchmarkResults: JavaBenchmarkResult[]
+): {
+  correlationCoefficient: number;
+  pairedCount: number;
+  insights: string[];
+  confidence: "high" | "medium" | "low";
+} {
+  // Create lookup map for benchmark results
+  const benchmarkMap = new Map<string, number>();
+  for (const b of benchmarkResults) {
+    const key = `${b.className}.${b.methodName}`.toLowerCase();
+    benchmarkMap.set(key, b.medianMs);
+  }
+
+  // Find methods that have both static analysis and benchmark data
+  const pairs: { static: number; runtime: number }[] = [];
+  
+  for (const report of staticReports) {
+    const key = `${report.className}.${report.methodName}`.toLowerCase();
+    const benchmarkTime = benchmarkMap.get(key);
+    
+    if (benchmarkTime !== undefined && report.energyScore > 0) {
+      pairs.push({
+        static: report.energyScore,
+        runtime: benchmarkTime
+      });
+    }
+  }
+
+  if (pairs.length < 2) {
+    return {
+      correlationCoefficient: 0,
+      pairedCount: pairs.length,
+      insights: ["Insufficient data points for correlation analysis"],
+      confidence: "low"
+    };
+  }
+
+  // Calculate Pearson correlation coefficient
+  const n = pairs.length;
+  
+  // Calculate means
+  const meanStatic = pairs.reduce((sum, p) => sum + p.static, 0) / n;
+  const meanRuntime = pairs.reduce((sum, p) => sum + p.runtime, 0) / n;
+  
+  // Calculate correlation components
+  let numerator = 0;
+  let denomStatic = 0;
+  let denomRuntime = 0;
+  
+  for (const p of pairs) {
+    const staticDiff = p.static - meanStatic;
+    const runtimeDiff = p.runtime - meanRuntime;
+    
+    numerator += staticDiff * runtimeDiff;
+    denomStatic += staticDiff * staticDiff;
+    denomRuntime += runtimeDiff * runtimeDiff;
+  }
+  
+  const denominator = Math.sqrt(denomStatic * denomRuntime);
+  const correlation = denominator === 0 ? 0 : numerator / denominator;
+  
+  // Clamp between -1 and 1
+  const correlationCoefficient = Math.max(-1, Math.min(1, correlation));
+  
+  // Generate insights
+  const insights: string[] = [];
+  
+  if (Math.abs(correlationCoefficient) > 0.7) {
+    insights.push("Strong correlation between static analysis and runtime performance");
+  } else if (Math.abs(correlationCoefficient) > 0.3) {
+    insights.push("Moderate correlation between static analysis and runtime performance");
+  } else {
+    insights.push("Weak correlation between static analysis and runtime performance");
+  }
+  
+  if (correlationCoefficient > 0) {
+    insights.push("Higher static energy scores generally indicate longer execution times");
+  } else if (correlationCoefficient < 0) {
+    insights.push("Inverse relationship: higher static scores may indicate shorter execution times");
+  }
+  
+  // Determine confidence level
+  let confidence: "high" | "medium" | "low" = "low";
+  if (pairs.length >= 10) {
+    confidence = "high";
+  } else if (pairs.length >= 5) {
+    confidence = "medium";
+  }
+  
+  insights.push(`Based on ${pairs.length} methods with benchmark data`);
+  
+  return {
+    correlationCoefficient,
+    pairedCount: pairs.length,
+    insights,
+    confidence
+  };
+}
