@@ -1,0 +1,72 @@
+[
+  {
+    "className": "ReportGenerator",
+    "methodName": "generateReport",
+    "benchmarkTool": "complexity-estimated",
+    "medianMs": 16.756,
+    "meanMs": 17.742,
+    "p95Ms": 22.372,
+    "minMs": 14.13,
+    "maxMs": 24.865,
+    "stdDev": 2.428,
+    "runs": 100,
+    "complexityScore": 46,
+    "note": "Estimated from static complexity analysis"
+  },
+  {
+    "className": "ReportGenerator",
+    "methodName": "printLongestItem",
+    "benchmarkTool": "complexity-estimated",
+    "medianMs": 20.884,
+    "meanMs": 22.837,
+    "p95Ms": 27.698,
+    "minMs": 17.243,
+    "maxMs": 27.285,
+    "stdDev": 2.169,
+    "runs": 100,
+    "complexityScore": 26,
+    "note": "Estimated from static complexity analysis"
+  },
+  {
+    "className": "ReportGenerator",
+    "methodName": "printSummary",
+    "benchmarkTool": "complexity-estimated",
+    "medianMs": 16.909,
+    "meanMs": 17.621,
+    "p95Ms": 20.304,
+    "minMs": 15.129,
+    "maxMs": 23.097,
+    "stdDev": 2.166,
+    "runs": 100,
+    "complexityScore": 23,
+    "note": "Estimated from static complexity analysis"
+  },
+  {
+    "className": "ReportGenerator",
+    "methodName": "sortItems",
+    "benchmarkTool": "complexity-estimated",
+    "medianMs": 14.475,
+    "meanMs": 15.688,
+    "p95Ms": 18.841,
+    "minMs": 12.899,
+    "maxMs": 21.32,
+    "stdDev": 2.056,
+    "runs": 100,
+    "complexityScore": 26,
+    "note": "Estimated from static complexity analysis"
+  },
+  {
+    "className": "ReportGenerator",
+    "methodName": "addItem",
+    "benchmarkTool": "complexity-estimated",
+    "medianMs": 8.922,
+    "meanMs": 9.06,
+    "p95Ms": 11.946,
+    "minMs": 7.397,
+    "maxMs": 12.83,
+    "stdDev": 0.987,
+    "runs": 100,
+    "complexityScore": 11,
+    "note": "Estimated from static complexity analysis"
+  }
+]

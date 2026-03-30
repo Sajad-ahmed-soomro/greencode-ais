@@ -1,0 +1,25 @@
+{
+  "methodName": "handleCastling",
+  "nodes": [
+    {
+      "id": "f2eb29a8-8e98-419f-b41c-40221447ff02",
+      "label": "Start",
+      "type": "start",
+      "next": [
+        "6a6ae086-a121-49ed-8902-fc5adef5ca52"
+      ]
+    },
+    {
+      "id": "6a6ae086-a121-49ed-8902-fc5adef5ca52",
+      "label": "End",
+      "type": "end",
+      "next": []
+    }
+  ],
+  "edges": [
+    [
+      "f2eb29a8-8e98-419f-b41c-40221447ff02",
+      "6a6ae086-a121-49ed-8902-fc5adef5ca52"
+    ]
+  ]
+}

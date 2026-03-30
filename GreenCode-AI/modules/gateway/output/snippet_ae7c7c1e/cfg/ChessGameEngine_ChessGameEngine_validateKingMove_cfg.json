@@ -1,0 +1,25 @@
+{
+  "methodName": "validateKingMove",
+  "nodes": [
+    {
+      "id": "871ea0b0-bd01-4091-a687-677847186411",
+      "label": "Start",
+      "type": "start",
+      "next": [
+        "d73e806e-a7aa-46cd-9385-7bc227a59837"
+      ]
+    },
+    {
+      "id": "d73e806e-a7aa-46cd-9385-7bc227a59837",
+      "label": "End",
+      "type": "end",
+      "next": []
+    }
+  ],
+  "edges": [
+    [
+      "871ea0b0-bd01-4091-a687-677847186411",
+      "d73e806e-a7aa-46cd-9385-7bc227a59837"
+    ]
+  ]
+}

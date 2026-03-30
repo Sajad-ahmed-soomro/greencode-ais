@@ -1,0 +1,25 @@
+{
+  "methodName": "isValidMove",
+  "nodes": [
+    {
+      "id": "d0e43eb7-a171-44ce-8782-1fea25e29fac",
+      "label": "Start",
+      "type": "start",
+      "next": [
+        "2deaf54c-7b9e-476e-94f4-02d55466b48f"
+      ]
+    },
+    {
+      "id": "2deaf54c-7b9e-476e-94f4-02d55466b48f",
+      "label": "End",
+      "type": "end",
+      "next": []
+    }
+  ],
+  "edges": [
+    [
+      "d0e43eb7-a171-44ce-8782-1fea25e29fac",
+      "2deaf54c-7b9e-476e-94f4-02d55466b48f"
+    ]
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "methodName": "getBoard",
+  "nodes": [
+    {
+      "id": "127fccd7-7618-4cd7-861c-c8e3b644c5d2",
+      "label": "Start",
+      "type": "start",
+      "next": [
+        "9aec721c-9c83-485a-9ac1-d0b610a491d9"
+      ]
+    },
+    {
+      "id": "9aec721c-9c83-485a-9ac1-d0b610a491d9",
+      "label": "End",
+      "type": "end",
+      "next": []
+    }
+  ],
+  "edges": [
+    [
+      "127fccd7-7618-4cd7-861c-c8e3b644c5d2",
+      "9aec721c-9c83-485a-9ac1-d0b610a491d9"
+    ]
+  ]
+}

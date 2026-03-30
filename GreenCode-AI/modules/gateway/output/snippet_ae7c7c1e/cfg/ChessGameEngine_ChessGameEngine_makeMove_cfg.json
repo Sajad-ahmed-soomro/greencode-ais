@@ -1,0 +1,25 @@
+{
+  "methodName": "makeMove",
+  "nodes": [
+    {
+      "id": "0bbb6cf9-ce3c-4d09-a64e-c93f1c6596e0",
+      "label": "Start",
+      "type": "start",
+      "next": [
+        "a387fd2c-1da7-427a-8cce-ce1c7a8e3790"
+      ]
+    },
+    {
+      "id": "a387fd2c-1da7-427a-8cce-ce1c7a8e3790",
+      "label": "End",
+      "type": "end",
+      "next": []
+    }
+  ],
+  "edges": [
+    [
+      "0bbb6cf9-ce3c-4d09-a64e-c93f1c6596e0",
+      "a387fd2c-1da7-427a-8cce-ce1c7a8e3790"
+    ]
+  ]
+}

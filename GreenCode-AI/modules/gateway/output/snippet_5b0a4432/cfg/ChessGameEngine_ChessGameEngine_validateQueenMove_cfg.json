@@ -1,0 +1,25 @@
+{
+  "methodName": "validateQueenMove",
+  "nodes": [
+    {
+      "id": "f13f0872-0163-4b70-a723-3c962c4596ba",
+      "label": "Start",
+      "type": "start",
+      "next": [
+        "14020e56-4304-4aae-ba36-b1aa775c82c9"
+      ]
+    },
+    {
+      "id": "14020e56-4304-4aae-ba36-b1aa775c82c9",
+      "label": "End",
+      "type": "end",
+      "next": []
+    }
+  ],
+  "edges": [
+    [
+      "f13f0872-0163-4b70-a723-3c962c4596ba",
+      "14020e56-4304-4aae-ba36-b1aa775c82c9"
+    ]
+  ]
+}

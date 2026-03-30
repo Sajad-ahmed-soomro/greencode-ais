@@ -1,0 +1,25 @@
+{
+  "methodName": "isValidPosition",
+  "nodes": [
+    {
+      "id": "1a974549-95fb-4d2e-ae30-93d0052046b6",
+      "label": "Start",
+      "type": "start",
+      "next": [
+        "007a9881-c5e6-4db7-9b73-71bceb39c7f5"
+      ]
+    },
+    {
+      "id": "007a9881-c5e6-4db7-9b73-71bceb39c7f5",
+      "label": "End",
+      "type": "end",
+      "next": []
+    }
+  ],
+  "edges": [
+    [
+      "1a974549-95fb-4d2e-ae30-93d0052046b6",
+      "007a9881-c5e6-4db7-9b73-71bceb39c7f5"
+    ]
+  ]
+}

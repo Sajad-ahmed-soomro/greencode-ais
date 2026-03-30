@@ -1,0 +1,25 @@
+{
+  "methodName": "addItem",
+  "nodes": [
+    {
+      "id": "b739cda4-57f3-4dc9-883b-5008d045a1a0",
+      "label": "Start",
+      "type": "start",
+      "next": [
+        "ac54aaee-85c8-4528-b6a0-a3154f6800c7"
+      ]
+    },
+    {
+      "id": "ac54aaee-85c8-4528-b6a0-a3154f6800c7",
+      "label": "End",
+      "type": "end",
+      "next": []
+    }
+  ],
+  "edges": [
+    [
+      "b739cda4-57f3-4dc9-883b-5008d045a1a0",
+      "ac54aaee-85c8-4528-b6a0-a3154f6800c7"
+    ]
+  ]
+}

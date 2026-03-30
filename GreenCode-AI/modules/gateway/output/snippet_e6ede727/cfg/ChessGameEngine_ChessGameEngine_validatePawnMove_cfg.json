@@ -1,0 +1,25 @@
+{
+  "methodName": "validatePawnMove",
+  "nodes": [
+    {
+      "id": "b531b3e5-30ce-4055-84a6-b635e9b9749f",
+      "label": "Start",
+      "type": "start",
+      "next": [
+        "fb862170-3881-4300-8736-3ecada181f4c"
+      ]
+    },
+    {
+      "id": "fb862170-3881-4300-8736-3ecada181f4c",
+      "label": "End",
+      "type": "end",
+      "next": []
+    }
+  ],
+  "edges": [
+    [
+      "b531b3e5-30ce-4055-84a6-b635e9b9749f",
+      "fb862170-3881-4300-8736-3ecada181f4c"
+    ]
+  ]
+}

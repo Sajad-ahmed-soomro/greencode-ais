@@ -1,0 +1,25 @@
+{
+  "methodName": "sortItems",
+  "nodes": [
+    {
+      "id": "c66d8f21-fa50-4288-9542-65493db43191",
+      "label": "Start",
+      "type": "start",
+      "next": [
+        "89941dab-fa01-4750-ad9e-1cb4631294c1"
+      ]
+    },
+    {
+      "id": "89941dab-fa01-4750-ad9e-1cb4631294c1",
+      "label": "End",
+      "type": "end",
+      "next": []
+    }
+  ],
+  "edges": [
+    [
+      "c66d8f21-fa50-4288-9542-65493db43191",
+      "89941dab-fa01-4750-ad9e-1cb4631294c1"
+    ]
+  ]
+}

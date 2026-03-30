@@ -1,0 +1,25 @@
+{
+  "methodName": "validateBishopMove",
+  "nodes": [
+    {
+      "id": "a958be23-7e23-4dce-9157-8e0421e59aac",
+      "label": "Start",
+      "type": "start",
+      "next": [
+        "229a6cd0-ff86-4702-a8bd-0cb9a41c5157"
+      ]
+    },
+    {
+      "id": "229a6cd0-ff86-4702-a8bd-0cb9a41c5157",
+      "label": "End",
+      "type": "end",
+      "next": []
+    }
+  ],
+  "edges": [
+    [
+      "a958be23-7e23-4dce-9157-8e0421e59aac",
+      "229a6cd0-ff86-4702-a8bd-0cb9a41c5157"
+    ]
+  ]
+}

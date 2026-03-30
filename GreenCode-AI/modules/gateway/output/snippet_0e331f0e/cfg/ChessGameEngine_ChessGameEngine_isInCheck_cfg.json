@@ -1,0 +1,25 @@
+{
+  "methodName": "isInCheck",
+  "nodes": [
+    {
+      "id": "ae075fe8-6d65-4f26-8563-16e27a6169a9",
+      "label": "Start",
+      "type": "start",
+      "next": [
+        "1c9a7368-c5a2-4775-a662-4da8d6a153d4"
+      ]
+    },
+    {
+      "id": "1c9a7368-c5a2-4775-a662-4da8d6a153d4",
+      "label": "End",
+      "type": "end",
+      "next": []
+    }
+  ],
+  "edges": [
+    [
+      "ae075fe8-6d65-4f26-8563-16e27a6169a9",
+      "1c9a7368-c5a2-4775-a662-4da8d6a153d4"
+    ]
+  ]
+}

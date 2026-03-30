@@ -1,0 +1,287 @@
+{
+  "issues": [
+    {
+      "id": "ds_snippet_9933a51c_ReportGenerator.java_0_b4039eb0",
+      "filePath": "ReportGenerator.java",
+      "line": 35,
+      "agent": "data-structures",
+      "category": "performance",
+      "severity": "medium",
+      "confidence": 0.85,
+      "description": "List.contains() used inside loop",
+      "explanation": "List.contains() inside a loop is O(n²). Replace List with Set for O(1) lookup.",
+      "recommendation": "HashSet (Set)",
+      "fix": {
+        "type": "refactor",
+        "autoApply": false,
+        "code": "HashSet (Set)"
+      },
+      "context": {
+        "projectId": "snippet_9933a51c",
+        "frequency": 1
+      }
+    },
+    {
+      "id": "ds_snippet_9933a51c_ReportGenerator.java_1_6ffd5a14",
+      "filePath": "ReportGenerator.java",
+      "line": 55,
+      "agent": "data-structures",
+      "category": "performance",
+      "severity": "medium",
+      "confidence": 0.85,
+      "description": "Manual List.get(i) search inside loop",
+      "explanation": "Manual index scan inside loop is O(n). Using Set/Map gives O(1) lookup.",
+      "recommendation": "Use HashSet or HashMap",
+      "fix": {
+        "type": "refactor",
+        "autoApply": false,
+        "code": "Use HashSet or HashMap"
+      },
+      "context": {
+        "projectId": "snippet_9933a51c",
+        "frequency": 1
+      }
+    },
+    {
+      "id": "ds_snippet_9933a51c_ReportGenerator.java_2_a3fbfc8f",
+      "filePath": "ReportGenerator.java",
+      "line": 21,
+      "agent": "data-structures",
+      "category": "performance",
+      "severity": "medium",
+      "confidence": 0.85,
+      "description": "Nested loops detected",
+      "explanation": "Nested loops cause O(n²) complexity. Converting one list to a Map reduces time to O(n).",
+      "recommendation": "Use HashMap/HashSet for matching instead of O(n²) nested scans.",
+      "fix": {
+        "type": "refactor",
+        "autoApply": false,
+        "code": "Use HashMap/HashSet for matching instead of O(n²) nested scans."
+      },
+      "context": {
+        "projectId": "snippet_9933a51c",
+        "frequency": 1
+      }
+    },
+    {
+      "id": "ds_snippet_9933a51c_ReportGenerator.java_3_bafe34ae",
+      "filePath": "ReportGenerator.java",
+      "line": 0,
+      "agent": "data-structures",
+      "category": "performance",
+      "severity": "medium",
+      "confidence": 0.85,
+      "description": "items declared as List but only used in foreach",
+      "explanation": "List indexing ability is wasted when never used; Set is faster & lighter.",
+      "recommendation": "Use HashSet instead of List",
+      "fix": {
+        "type": "refactor",
+        "autoApply": false,
+        "code": "Use HashSet instead of List"
+      },
+      "context": {
+        "projectId": "snippet_9933a51c",
+        "frequency": 1
+      }
+    },
+    {
+      "id": "ds_snippet_9933a51c_ReportGenerator.java_4_16389966",
+      "filePath": "ReportGenerator.java",
+      "line": 12,
+      "agent": "data-structures",
+      "category": "performance",
+      "severity": "medium",
+      "confidence": 0.85,
+      "description": "List used as dictionary (list.get(key))",
+      "explanation": "List.get(keyName) implies key-value usage, but lists have no keys. Use a Map instead.",
+      "recommendation": "Use HashMap<Key, Value>",
+      "fix": {
+        "type": "refactor",
+        "autoApply": false,
+        "code": "Use HashMap<Key, Value>"
+      },
+      "context": {
+        "projectId": "snippet_9933a51c",
+        "frequency": 1
+      }
+    },
+    {
+      "id": "ds_snippet_9933a51c_ReportGenerator.java_5_b29b9612",
+      "filePath": "ReportGenerator.java",
+      "line": 21,
+      "agent": "data-structures",
+      "category": "performance",
+      "severity": "medium",
+      "confidence": 0.85,
+      "description": "List used as dictionary (list.get(key))",
+      "explanation": "List.get(keyName) implies key-value usage, but lists have no keys. Use a Map instead.",
+      "recommendation": "Use HashMap<Key, Value>",
+      "fix": {
+        "type": "refactor",
+        "autoApply": false,
+        "code": "Use HashMap<Key, Value>"
+      },
+      "context": {
+        "projectId": "snippet_9933a51c",
+        "frequency": 1
+      }
+    },
+    {
+      "id": "ds_snippet_9933a51c_ReportGenerator.java_6_8b8d0ba0",
+      "filePath": "ReportGenerator.java",
+      "line": 55,
+      "agent": "data-structures",
+      "category": "performance",
+      "severity": "medium",
+      "confidence": 0.85,
+      "description": "List used as dictionary (list.get(key))",
+      "explanation": "List.get(keyName) implies key-value usage, but lists have no keys. Use a Map instead.",
+      "recommendation": "Use HashMap<Key, Value>",
+      "fix": {
+        "type": "refactor",
+        "autoApply": false,
+        "code": "Use HashMap<Key, Value>"
+      },
+      "context": {
+        "projectId": "snippet_9933a51c",
+        "frequency": 1
+      }
+    },
+    {
+      "id": "comp_snippet_9933a51c_ReportGenerator.java_0_05091199",
+      "filePath": "ReportGenerator.java",
+      "line": 1,
+      "agent": "compliance",
+      "category": "style",
+      "severity": "low",
+      "confidence": 0.9,
+      "description": "Commented-out code detected.",
+      "explanation": "",
+      "recommendation": "",
+      "fix": {
+        "type": "code",
+        "autoApply": true
+      },
+      "context": {
+        "projectId": "snippet_9933a51c"
+      }
+    },
+    {
+      "id": "comp_snippet_9933a51c_ReportGenerator.java_1_483feb72",
+      "filePath": "ReportGenerator.java",
+      "line": 3,
+      "agent": "compliance",
+      "category": "style",
+      "severity": "low",
+      "confidence": 0.9,
+      "description": "Commented-out code detected.",
+      "explanation": "",
+      "recommendation": "",
+      "fix": {
+        "type": "code",
+        "autoApply": true
+      },
+      "context": {
+        "projectId": "snippet_9933a51c"
+      }
+    },
+    {
+      "id": "maint_snippet_9933a51c_ReportGenerator.java_addItem_925803d4",
+      "filePath": "ReportGenerator.java",
+      "line": 0,
+      "agent": "maintainability",
+      "category": "maintainability",
+      "severity": "low",
+      "confidence": 0.8,
+      "description": " Low comment coverage. Add documentation or inline comments.",
+      "explanation": "Method ReportGenerator.addItem score: 74",
+      "recommendation": " Low comment coverage. Add documentation or inline comments.",
+      "fix": {
+        "type": "suggestion",
+        "autoApply": false
+      },
+      "context": {
+        "projectId": "snippet_9933a51c"
+      }
+    },
+    {
+      "id": "maint_snippet_9933a51c_ReportGenerator.java_generateReport_57f4ef7c",
+      "filePath": "ReportGenerator.java",
+      "line": 0,
+      "agent": "maintainability",
+      "category": "maintainability",
+      "severity": "low",
+      "confidence": 0.8,
+      "description": " Low comment coverage. Add documentation or inline comments.",
+      "explanation": "Method ReportGenerator.generateReport score: 82",
+      "recommendation": " Low comment coverage. Add documentation or inline comments.",
+      "fix": {
+        "type": "suggestion",
+        "autoApply": false
+      },
+      "context": {
+        "projectId": "snippet_9933a51c"
+      }
+    },
+    {
+      "id": "maint_snippet_9933a51c_ReportGenerator.java_sortItems_0b920bfe",
+      "filePath": "ReportGenerator.java",
+      "line": 0,
+      "agent": "maintainability",
+      "category": "maintainability",
+      "severity": "low",
+      "confidence": 0.8,
+      "description": " Low comment coverage. Add documentation or inline comments.",
+      "explanation": "Method ReportGenerator.sortItems score: 74",
+      "recommendation": " Low comment coverage. Add documentation or inline comments.",
+      "fix": {
+        "type": "suggestion",
+        "autoApply": false
+      },
+      "context": {
+        "projectId": "snippet_9933a51c"
+      }
+    },
+    {
+      "id": "maint_snippet_9933a51c_ReportGenerator.java_printLongestItem_b596d05c",
+      "filePath": "ReportGenerator.java",
+      "line": 0,
+      "agent": "maintainability",
+      "category": "maintainability",
+      "severity": "low",
+      "confidence": 0.8,
+      "description": " Low comment coverage. Add documentation or inline comments.",
+      "explanation": "Method ReportGenerator.printLongestItem score: 74",
+      "recommendation": " Low comment coverage. Add documentation or inline comments.",
+      "fix": {
+        "type": "suggestion",
+        "autoApply": false
+      },
+      "context": {
+        "projectId": "snippet_9933a51c"
+      }
+    },
+    {
+      "id": "maint_snippet_9933a51c_ReportGenerator.java_printSummary_ac0efa71",
+      "filePath": "ReportGenerator.java",
+      "line": 0,
+      "agent": "maintainability",
+      "category": "maintainability",
+      "severity": "low",
+      "confidence": 0.8,
+      "description": " Low comment coverage. Add documentation or inline comments.",
+      "explanation": "Method ReportGenerator.printSummary score: 82",
+      "recommendation": " Low comment coverage. Add documentation or inline comments.",
+      "fix": {
+        "type": "suggestion",
+        "autoApply": false
+      },
+      "context": {
+        "projectId": "snippet_9933a51c"
+      }
+    }
+  ],
+  "scanId": "snippet_9933a51c",
+  "timestamp": "2026-03-30T15:08:23.026Z",
+  "storedAt": "2026-03-30T15:08:23.027Z"
+}

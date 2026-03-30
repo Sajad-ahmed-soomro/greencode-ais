@@ -1,0 +1,25 @@
+{
+  "methodName": "isWhiteTurn",
+  "nodes": [
+    {
+      "id": "33f7b874-e53b-4f8b-b8fd-44b443f5403f",
+      "label": "Start",
+      "type": "start",
+      "next": [
+        "f496c749-202e-4f93-a098-11b983b8df4b"
+      ]
+    },
+    {
+      "id": "f496c749-202e-4f93-a098-11b983b8df4b",
+      "label": "End",
+      "type": "end",
+      "next": []
+    }
+  ],
+  "edges": [
+    [
+      "33f7b874-e53b-4f8b-b8fd-44b443f5403f",
+      "f496c749-202e-4f93-a098-11b983b8df4b"
+    ]
+  ]
+}

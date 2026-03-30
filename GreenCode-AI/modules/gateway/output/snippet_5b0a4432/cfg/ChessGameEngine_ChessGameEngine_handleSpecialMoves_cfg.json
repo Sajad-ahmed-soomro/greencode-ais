@@ -1,0 +1,25 @@
+{
+  "methodName": "handleSpecialMoves",
+  "nodes": [
+    {
+      "id": "ead4f3e9-5491-47a6-bf34-723055c650a1",
+      "label": "Start",
+      "type": "start",
+      "next": [
+        "5bfa340d-c2eb-4206-855e-8c47042109ad"
+      ]
+    },
+    {
+      "id": "5bfa340d-c2eb-4206-855e-8c47042109ad",
+      "label": "End",
+      "type": "end",
+      "next": []
+    }
+  ],
+  "edges": [
+    [
+      "ead4f3e9-5491-47a6-bf34-723055c650a1",
+      "5bfa340d-c2eb-4206-855e-8c47042109ad"
+    ]
+  ]
+}

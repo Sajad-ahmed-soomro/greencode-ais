@@ -1,0 +1,25 @@
+{
+  "methodName": "handlePromotion",
+  "nodes": [
+    {
+      "id": "9d0d59c7-0d46-4149-bad7-c4a3aa7a1425",
+      "label": "Start",
+      "type": "start",
+      "next": [
+        "9bd3d5d8-f4c1-4842-b06c-2aae513168f4"
+      ]
+    },
+    {
+      "id": "9bd3d5d8-f4c1-4842-b06c-2aae513168f4",
+      "label": "End",
+      "type": "end",
+      "next": []
+    }
+  ],
+  "edges": [
+    [
+      "9d0d59c7-0d46-4149-bad7-c4a3aa7a1425",
+      "9bd3d5d8-f4c1-4842-b06c-2aae513168f4"
+    ]
+  ]
+}

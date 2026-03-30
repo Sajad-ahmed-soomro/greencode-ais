@@ -1,0 +1,25 @@
+{
+  "methodName": "validateRookMove",
+  "nodes": [
+    {
+      "id": "4b9f71b8-1407-430c-8b90-8f80c8a0ccc9",
+      "label": "Start",
+      "type": "start",
+      "next": [
+        "41dba123-9607-4930-9e0f-5e41b32e898c"
+      ]
+    },
+    {
+      "id": "41dba123-9607-4930-9e0f-5e41b32e898c",
+      "label": "End",
+      "type": "end",
+      "next": []
+    }
+  ],
+  "edges": [
+    [
+      "4b9f71b8-1407-430c-8b90-8f80c8a0ccc9",
+      "41dba123-9607-4930-9e0f-5e41b32e898c"
+    ]
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "methodName": "initializeBoard",
+  "nodes": [
+    {
+      "id": "301df817-7ab4-4d65-824d-77005b42e739",
+      "label": "Start",
+      "type": "start",
+      "next": [
+        "2f08b2a0-6c1e-41ac-bc25-c0e532010711"
+      ]
+    },
+    {
+      "id": "2f08b2a0-6c1e-41ac-bc25-c0e532010711",
+      "label": "End",
+      "type": "end",
+      "next": []
+    }
+  ],
+  "edges": [
+    [
+      "301df817-7ab4-4d65-824d-77005b42e739",
+      "2f08b2a0-6c1e-41ac-bc25-c0e532010711"
+    ]
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "methodName": "generateReport",
+  "nodes": [
+    {
+      "id": "8d8fab13-1d22-4c25-9aff-934a24b04e9b",
+      "label": "Start",
+      "type": "start",
+      "next": [
+        "6cbc512b-dea6-4254-8bcd-d46bb15a1aae"
+      ]
+    },
+    {
+      "id": "6cbc512b-dea6-4254-8bcd-d46bb15a1aae",
+      "label": "End",
+      "type": "end",
+      "next": []
+    }
+  ],
+  "edges": [
+    [
+      "8d8fab13-1d22-4c25-9aff-934a24b04e9b",
+      "6cbc512b-dea6-4254-8bcd-d46bb15a1aae"
+    ]
+  ]
+}

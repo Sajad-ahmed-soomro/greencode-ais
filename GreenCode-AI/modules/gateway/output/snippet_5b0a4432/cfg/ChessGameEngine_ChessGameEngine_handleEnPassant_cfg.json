@@ -1,0 +1,25 @@
+{
+  "methodName": "handleEnPassant",
+  "nodes": [
+    {
+      "id": "276f07d1-c71b-4c12-a286-4f80f013f524",
+      "label": "Start",
+      "type": "start",
+      "next": [
+        "76773442-e5a9-4df4-9870-591d5dc9eaaf"
+      ]
+    },
+    {
+      "id": "76773442-e5a9-4df4-9870-591d5dc9eaaf",
+      "label": "End",
+      "type": "end",
+      "next": []
+    }
+  ],
+  "edges": [
+    [
+      "276f07d1-c71b-4c12-a286-4f80f013f524",
+      "76773442-e5a9-4df4-9870-591d5dc9eaaf"
+    ]
+  ]
+}

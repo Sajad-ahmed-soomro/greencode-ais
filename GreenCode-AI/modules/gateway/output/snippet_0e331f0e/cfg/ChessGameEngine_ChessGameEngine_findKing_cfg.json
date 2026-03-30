@@ -1,0 +1,25 @@
+{
+  "methodName": "findKing",
+  "nodes": [
+    {
+      "id": "f8c4f4db-7941-4917-841c-c265d64905b5",
+      "label": "Start",
+      "type": "start",
+      "next": [
+        "40e4774a-f917-4d12-8db8-665b42800b17"
+      ]
+    },
+    {
+      "id": "40e4774a-f917-4d12-8db8-665b42800b17",
+      "label": "End",
+      "type": "end",
+      "next": []
+    }
+  ],
+  "edges": [
+    [
+      "f8c4f4db-7941-4917-841c-c265d64905b5",
+      "40e4774a-f917-4d12-8db8-665b42800b17"
+    ]
+  ]
+}

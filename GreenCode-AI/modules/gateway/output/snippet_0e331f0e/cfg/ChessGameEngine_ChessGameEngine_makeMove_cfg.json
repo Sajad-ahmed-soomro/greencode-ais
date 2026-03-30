@@ -1,0 +1,25 @@
+{
+  "methodName": "makeMove",
+  "nodes": [
+    {
+      "id": "572b0884-de88-456d-8651-91e670672940",
+      "label": "Start",
+      "type": "start",
+      "next": [
+        "ddf9af25-7769-400c-ba8c-c814235aeb20"
+      ]
+    },
+    {
+      "id": "ddf9af25-7769-400c-ba8c-c814235aeb20",
+      "label": "End",
+      "type": "end",
+      "next": []
+    }
+  ],
+  "edges": [
+    [
+      "572b0884-de88-456d-8651-91e670672940",
+      "ddf9af25-7769-400c-ba8c-c814235aeb20"
+    ]
+  ]
+}

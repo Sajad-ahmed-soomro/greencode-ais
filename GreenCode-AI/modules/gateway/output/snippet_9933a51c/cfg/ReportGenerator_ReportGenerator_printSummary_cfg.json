@@ -1,0 +1,25 @@
+{
+  "methodName": "printSummary",
+  "nodes": [
+    {
+      "id": "f29043d6-43e0-40b9-b8ab-3724d743029f",
+      "label": "Start",
+      "type": "start",
+      "next": [
+        "b87f11d2-fe37-47a3-8426-631a31bb3477"
+      ]
+    },
+    {
+      "id": "b87f11d2-fe37-47a3-8426-631a31bb3477",
+      "label": "End",
+      "type": "end",
+      "next": []
+    }
+  ],
+  "edges": [
+    [
+      "f29043d6-43e0-40b9-b8ab-3724d743029f",
+      "b87f11d2-fe37-47a3-8426-631a31bb3477"
+    ]
+  ]
+}

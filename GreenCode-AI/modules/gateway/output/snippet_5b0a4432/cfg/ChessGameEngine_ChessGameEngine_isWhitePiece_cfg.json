@@ -1,0 +1,25 @@
+{
+  "methodName": "isWhitePiece",
+  "nodes": [
+    {
+      "id": "715c290c-57cf-4b60-9508-2778469ed2c7",
+      "label": "Start",
+      "type": "start",
+      "next": [
+        "ea8cd26d-ce13-4b40-a256-01a5c44e8b06"
+      ]
+    },
+    {
+      "id": "ea8cd26d-ce13-4b40-a256-01a5c44e8b06",
+      "label": "End",
+      "type": "end",
+      "next": []
+    }
+  ],
+  "edges": [
+    [
+      "715c290c-57cf-4b60-9508-2778469ed2c7",
+      "ea8cd26d-ce13-4b40-a256-01a5c44e8b06"
+    ]
+  ]
+}

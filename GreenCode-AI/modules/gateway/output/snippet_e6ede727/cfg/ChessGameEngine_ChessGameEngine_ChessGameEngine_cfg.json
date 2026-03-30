@@ -1,0 +1,25 @@
+{
+  "methodName": "ChessGameEngine",
+  "nodes": [
+    {
+      "id": "2e6ba834-46d9-4e17-a698-f610b7b28317",
+      "label": "Start",
+      "type": "start",
+      "next": [
+        "0ef1ef07-2a3c-485d-803e-69dc159a7b7e"
+      ]
+    },
+    {
+      "id": "0ef1ef07-2a3c-485d-803e-69dc159a7b7e",
+      "label": "End",
+      "type": "end",
+      "next": []
+    }
+  ],
+  "edges": [
+    [
+      "2e6ba834-46d9-4e17-a698-f610b7b28317",
+      "0ef1ef07-2a3c-485d-803e-69dc159a7b7e"
+    ]
+  ]
+}

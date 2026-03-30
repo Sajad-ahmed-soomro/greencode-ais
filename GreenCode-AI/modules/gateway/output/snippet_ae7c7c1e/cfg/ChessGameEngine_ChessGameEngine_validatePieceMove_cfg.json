@@ -1,0 +1,25 @@
+{
+  "methodName": "validatePieceMove",
+  "nodes": [
+    {
+      "id": "e69dc480-45a8-4aee-b52a-b4e81f67d1ca",
+      "label": "Start",
+      "type": "start",
+      "next": [
+        "34061443-3979-44dc-b5a1-72f96e963f21"
+      ]
+    },
+    {
+      "id": "34061443-3979-44dc-b5a1-72f96e963f21",
+      "label": "End",
+      "type": "end",
+      "next": []
+    }
+  ],
+  "edges": [
+    [
+      "e69dc480-45a8-4aee-b52a-b4e81f67d1ca",
+      "34061443-3979-44dc-b5a1-72f96e963f21"
+    ]
+  ]
+}
